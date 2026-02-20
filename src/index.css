@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: #05080f;
+  color: #fff;
+  font-family: 'Share Tech Mono', monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #080d18; }
+::-webkit-scrollbar-thumb { background: #00f5ff44; border-radius: 2px; }
+
+/* ─── Scanline overlay ───────────────────────────────────────────── */
+.scanline-overlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 245, 255, 0.015) 2px,
+    rgba(0, 245, 255, 0.015) 4px
+  );
+}
+
+/* ─── Grid lines bg ──────────────────────────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0,245,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─── Neon text glow ─────────────────────────────────────────────── */
+.text-glow-cyan   { text-shadow: 0 0 8px #00f5ff, 0 0 24px #00f5ff88; }
+.text-glow-blue   { text-shadow: 0 0 8px #0066ff, 0 0 24px #0066ff88; }
+.text-glow-red    { text-shadow: 0 0 8px #ff1a1a, 0 0 24px #ff1a1a88; }
+.text-glow-orange { text-shadow: 0 0 8px #ff6a00, 0 0 24px #ff6a0088; }
+.text-glow-gold   { text-shadow: 0 0 8px #ffd700, 0 0 24px #ffd70088; }
+.text-glow-purple { text-shadow: 0 0 8px #9b00ff, 0 0 24px #9b00ff88; }
+
+/* ─── Panel styles ───────────────────────────────────────────────── */
+.panel {
+  background: rgba(8, 13, 24, 0.92);
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  border-radius: 8px;
+  backdrop-filter: blur(8px);
+}
+.panel-danger {
+  border-color: rgba(255, 26, 26, 0.5);
+  box-shadow: 0 0 12px rgba(255, 26, 26, 0.2);
+}
+.panel-warn {
+  border-color: rgba(255, 106, 0, 0.5);
+  box-shadow: 0 0 12px rgba(255, 106, 0, 0.2);
+}
+
+/* ─── Glitch text effect ─────────────────────────────────────────── */
+.glitch {
+  position: relative;
+  animation: glitch-main 2s infinite;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+}
+.glitch::before {
+  color: #ff1a1a;
+  animation: glitch-1 0.4s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+}
+.glitch::after {
+  color: #00f5ff;
+  animation: glitch-2 0.4s infinite;
+  clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+}
+@keyframes glitch-main {
+  0%, 90%, 100% { transform: none; }
+  92%  { transform: translate(-2px, 0); }
+  94%  { transform: translate(2px, 0); }
+  96%  { transform: translate(-1px, 0); }
+}
+@keyframes glitch-1 {
+  0%, 100% { transform: none; opacity: 0; }
+  20%, 60% { transform: translate(-3px, 0); opacity: 0.8; }
+}
+@keyframes glitch-2 {
+  0%, 100% { transform: none; opacity: 0; }
+  40%, 80% { transform: translate(3px, 0); opacity: 0.8; }
+}
+
+/* ─── Neon button ────────────────────────────────────────────────── */
+.btn-neon {
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid #00f5ff;
+  color: #00f5ff;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  padding: 12px 28px;
+  border-radius: 4px;
+}
+.btn-neon::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: #00f5ff;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-neon:hover {
+  color: #000;
+  box-shadow: 0 0 20px #00f5ff, 0 0 50px #00f5ff55;
+}
+.btn-neon:hover::before { opacity: 1; }
+.btn-neon span { position: relative; z-index: 1; }
+.btn-neon:active { transform: scale(0.96); }
+
+.btn-neon-red {
+  border-color: #ff1a1a;
+  color: #ff1a1a;
+}
+.btn-neon-red:hover { box-shadow: 0 0 20px #ff1a1a, 0 0 50px #ff1a1a55; }
+.btn-neon-red:hover::before { background: #ff1a1a; }
+
+.btn-neon-green {
+  border-color: #00ffc8;
+  color: #00ffc8;
+}
+.btn-neon-green:hover { box-shadow: 0 0 20px #00ffc8, 0 0 50px #00ffc855; }
+.btn-neon-green:hover::before { background: #00ffc8; }
+
+/* ─── Tile button ────────────────────────────────────────────────── */
+.tile-btn {
+  border: 1px solid rgba(0,245,255,0.3);
+  background: rgba(0,245,255,0.04);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Orbitron', monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #00f5ff;
+  user-select: none;
+}
+.tile-btn:hover {
+  background: rgba(0,245,255,0.12);
+  border-color: #00f5ff;
+  box-shadow: 0 0 16px #00f5ff66, inset 0 0 16px #00f5ff11;
+  transform: scale(1.03);
+}
+.tile-btn:active { transform: scale(0.95); }
+
+/* ─── Status badge ───────────────────────────────────────────────── */
+.badge-active    { color: #00ffc8; border: 1px solid #00ffc833; background: #00ffc811; }
+.badge-waiting   { color: #888;    border: 1px solid #44444433; background: #22222211; }
+.badge-ready     { color: #00f5ff; border: 1px solid #00f5ff44; background: #00f5ff11; }
+.badge-elim      { color: #ff1a1a; border: 1px solid #ff1a1a44; background: #ff1a1a11; }
+
+/* ─── Heart icon ─────────────────────────────────────────────────── */
+.heart-full  { color: #ff1a1a; filter: drop-shadow(0 0 4px #ff1a1a); }
+.heart-empty { color: #333; }
+
+/* ─── AI eye pulse ───────────────────────────────────────────────── */
+@keyframes eyePulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50%       { transform: scale(1.08); opacity: 1; filter: brightness(1.5); }
+}
+.ai-eye { animation: eyePulse 2.5s ease-in-out infinite; }
+
+/* ─── Scrolling ticker ───────────────────────────────────────────── */
+.ticker-wrap { overflow: hidden; white-space: nowrap; }
+.ticker-inner { display: inline-block; animation: ticker 30s linear infinite; }
+
+/* ─── Corner decorations ─────────────────────────────────────────── */
+.corner-tl, .corner-tr, .corner-bl, .corner-br {
+  position: absolute; width: 12px; height: 12px;
+  border-color: #00f5ff;
+}
+.corner-tl { top: 0; left: 0; border-top: 2px solid; border-left: 2px solid; }
+.corner-tr { top: 0; right: 0; border-top: 2px solid; border-right: 2px solid; }
+.corner-bl { bottom: 0; left: 0; border-bottom: 2px solid; border-left: 2px solid; }
+.corner-br { bottom: 0; right: 0; border-bottom: 2px solid; border-right: 2px solid; }
