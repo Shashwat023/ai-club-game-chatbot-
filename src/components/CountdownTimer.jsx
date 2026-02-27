@@ -3,13 +3,11 @@
 // Color shifts: green → yellow → orange → red as time decreases.
 // Pulses urgently when ≤5s remain.
 
-import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { useGame } from '../store/gameStore';
+import { useGame, CHALLENGES } from '../store/gameStore';
 
 const RADIUS = 54;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
-const FULL_TIME = 30; // default seconds — GAME LOGIC HOOK: change per round
 
 function getTimerColor(remaining, total) {
     const ratio = remaining / total;
@@ -20,18 +18,15 @@ function getTimerColor(remaining, total) {
 }
 
 export default function CountdownTimer() {
-    const { state, dispatch } = useGame();
+    const { state } = useGame();
     const { timer, timerRunning, round, totalRounds } = state;
 
-    // GAME LOGIC HOOK: tick the timer
-    useEffect(() => {
-        if (!timerRunning) return;
-        const interval = setInterval(() => dispatch({ type: 'TICK' }), 1000);
-        return () => clearInterval(interval);
-    }, [timerRunning, dispatch]);
+    // Use per-round time limit for accurate ring progress
+    const challenge = CHALLENGES[round - 1];
+    const roundTimeLimit = challenge?.timeLimit ?? 30;
 
-    const color = getTimerColor(timer, FULL_TIME);
-    const progress = Math.max(0, timer / FULL_TIME);
+    const color = getTimerColor(timer, roundTimeLimit);
+    const progress = Math.max(0, timer / roundTimeLimit);
     const dashOffset = CIRCUMFERENCE * (1 - progress);
     const isDanger = timer <= 5 && timerRunning;
     const isCritical = timer <= 3 && timerRunning;
@@ -86,9 +81,9 @@ export default function CountdownTimer() {
                                 filter: `drop-shadow(0 0 6px ${color.glow})`,
                             }}
                         />
-                        {/* Tick marks */}
-                        {Array.from({ length: 30 }, (_, i) => {
-                            const angle = (i / 30) * 360 - 90;
+                        {/* Tick marks — scaled to round's timeLimit */}
+                        {Array.from({ length: roundTimeLimit }, (_, i) => {
+                            const angle = (i / roundTimeLimit) * 360 - 90;
                             const rad = (angle * Math.PI) / 180;
                             const inner = RADIUS - 5;
                             const outer = RADIUS - 1;
@@ -148,8 +143,7 @@ export default function CountdownTimer() {
                     {timer === 0 ? 'TIME UP' : isDanger ? 'CRITICAL' : timerRunning ? 'ACTIVE' : 'STANDBY'}
                 </motion.span>
                 <span className="font-mono text-xs text-white/30 mt-1">
-                    {/* GAME LOGIC HOOK: show challenge name here */}
-                    PROTOCOL ACTIVE
+                    {challenge?.title ?? 'PROTOCOL ACTIVE'}
                 </span>
             </div>
         </div>

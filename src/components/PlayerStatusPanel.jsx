@@ -5,7 +5,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import LivesDisplay from './LivesDisplay';
 import { useGame } from '../store/gameStore';
-import { useSound } from '../hooks/useSound';
 
 const PLAYER_COLORS = [
     { accent: '#00f5ff', bg: 'rgba(0,245,255,0.05)', border: 'rgba(0,245,255,0.25)' },
@@ -35,16 +34,8 @@ function StatusBadge({ status }) {
 }
 
 function PlayerCard({ player, index }) {
-    const { dispatch } = useGame();
-    const { playSound } = useSound();
     const color = PLAYER_COLORS[(player.id - 1) % PLAYER_COLORS.length];
     const isElim = player.status === 'eliminated';
-
-    // GAME LOGIC HOOK: remove this debug button and wire up actual game triggers
-    const handleDebugLoseLife = () => {
-        dispatch({ type: 'LOSE_LIFE', payload: player.id });
-        playSound('elimination');
-    };
 
     return (
         <motion.div
@@ -81,17 +72,6 @@ function PlayerCard({ player, index }) {
                     <span className="font-mono text-xs text-white/30 ml-1">PTS</span>
                 </span>
             </div>
-
-            {/* Debug: lose life button — REMOVE in production */}
-            {!isElim && (
-                <button
-                    onClick={handleDebugLoseLife}
-                    className="font-mono text-xs text-white/20 hover:text-warn-orange/60 transition-colors mt-1"
-                    title="DEBUG: Lose Life"
-                >
-                    [DEBUG: −LIFE]
-                </button>
-            )}
 
             {/* Eliminated overlay text */}
             {isElim && (
